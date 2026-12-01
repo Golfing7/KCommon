@@ -38,6 +38,7 @@ import org.spigotmc.SpigotConfig;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.logging.Level;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -368,7 +369,7 @@ public abstract class KCommand implements TabExecutor, PermissionContext {
      */
     protected final void subUnregister() {
         for (KCommand sub : this.subcommands) {
-            sub.onUnregister();
+            sub.safeOnUnregister();
             sub.subUnregister();
         }
     }
@@ -387,7 +388,7 @@ public abstract class KCommand implements TabExecutor, PermissionContext {
      */
     public final void unregister() {
         CommandManager.getINSTANCE().unregisterCommand(this);
-        this.onUnregister();
+        this.safeOnUnregister();
         this.subUnregister();
     }
 
@@ -1125,6 +1126,17 @@ public abstract class KCommand implements TabExecutor, PermissionContext {
      */
     protected void onUnregister() {
         /*Intentionally empty*/
+    }
+
+    /**
+     * Safely calls the {@link #onUnregister()}.
+     */
+    private void safeOnUnregister() {
+        try {
+            this.onUnregister();
+        } catch (Throwable thr) {
+            plugin.getLogger().log(Level.SEVERE, "Uncaught exception when unregistering command \"" + getFullCommandChain() + "\"!", thr);
+        }
     }
 
     /**

@@ -395,7 +395,7 @@ public abstract class KCommand {
      */
     protected final void subUnregister() {
         for (KCommand sub : this.subcommands) {
-            sub.onUnregister();
+            sub.safeOnUnregister();
             sub.subUnregister();
         }
     }
@@ -414,11 +414,14 @@ public abstract class KCommand {
      * Unregisters this command from Hytale.
      */
     public final void unregister() {
-        if (this.registration != null && this.registration.isRegistered())
-            this.registration.unregister();
-        this.registration = null;
-        this.onUnregister();
-        this.subUnregister();
+        try {
+            if (this.registration != null && this.registration.isRegistered())
+                this.registration.unregister();
+            this.safeOnUnregister();
+            this.subUnregister();
+        } finally {
+            this.registration = null;
+        }
     }
 
     /**
@@ -1140,6 +1143,17 @@ public abstract class KCommand {
      */
     protected void onRegister() {
         /*Intentionally empty*/
+    }
+
+    /**
+     * Safely calls the {@link #onUnregister()}.
+     */
+    private void safeOnUnregister() {
+        try {
+            this.onUnregister();
+        } catch (Throwable thr) {
+            plugin.getLogger().at(Level.SEVERE).withCause(thr).log("Uncaught exception when unregistering command \"" + getFullCommandChain() + "\"!");
+        }
     }
 
     /**
