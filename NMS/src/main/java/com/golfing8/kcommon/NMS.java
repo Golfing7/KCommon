@@ -23,6 +23,7 @@ public final class NMS {
             put(new NMSVersion(8, 0), "v1_8");
 
             put(new NMSVersion(20, 0), "v1_20");
+            put(new NMSVersion(21, 0), "v1_21");
             put(new NMSVersion(26, 1), "v26_1");
         }
     };

@@ -83,7 +83,8 @@ dependencies {
     implementation(project(":KCommon"))
     implementation(project(":NMS"))
     implementation(project(":v1_8"))
-    implementation(project(":v1_20"))
+    implementation(project(":v1_20_4", configuration = "reobf"))
+    implementation(project(":v1_21"))
     implementation(project(":v26_1"))
     implementation(project(":DialogMenus"))
 
