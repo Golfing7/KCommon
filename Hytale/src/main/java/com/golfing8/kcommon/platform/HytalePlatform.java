@@ -6,7 +6,6 @@ import com.golfing8.kcommon.db.MongoConnector;
 import com.golfing8.kcommon.db.redis.RedisAdapter;
 import com.golfing8.kcommon.struct.helper.terminable.Terminable;
 import com.golfing8.kcommon.util.StringUtilCore;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.plugin.PluginBase;
 import com.hypixel.hytale.server.core.plugin.PluginManager;
@@ -124,23 +123,23 @@ public class HytalePlatform extends Platform {
 
     @Override
     public Terminable runLater(Runnable task, long delayTicks) {
-        return cancelling(HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> runSync(task), delayTicks * MILLIS_PER_TICK, TimeUnit.MILLISECONDS));
+        return cancelling(KCommon.getInstance().getTaskRegistry().schedule(() -> runSync(task), delayTicks * MILLIS_PER_TICK, TimeUnit.MILLISECONDS));
     }
 
     @Override
     public Terminable runLaterAsync(Runnable task, long delayTicks) {
-        return cancelling(HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> runAsync(task), delayTicks * MILLIS_PER_TICK, TimeUnit.MILLISECONDS));
+        return cancelling(KCommon.getInstance().getTaskRegistry().schedule(() -> runAsync(task), delayTicks * MILLIS_PER_TICK, TimeUnit.MILLISECONDS));
     }
 
     @Override
     public Terminable runTimer(Runnable task, long delayTicks, long periodTicks) {
-        return cancelling(HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(() -> runSync(task),
+        return cancelling(KCommon.getInstance().getTaskRegistry().scheduleAtFixedRate(() -> runSync(task),
                 delayTicks * MILLIS_PER_TICK, Math.max(1, periodTicks) * MILLIS_PER_TICK, TimeUnit.MILLISECONDS));
     }
 
     @Override
     public Terminable runTimerAsync(Runnable task, long delayTicks, long periodTicks) {
-        return cancelling(HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(() -> runAsync(task),
+        return cancelling(KCommon.getInstance().getTaskRegistry().scheduleAtFixedRate(() -> runAsync(task),
                 delayTicks * MILLIS_PER_TICK, Math.max(1, periodTicks) * MILLIS_PER_TICK, TimeUnit.MILLISECONDS));
     }
 

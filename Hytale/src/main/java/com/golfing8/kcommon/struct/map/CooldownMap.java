@@ -1,6 +1,6 @@
 package com.golfing8.kcommon.struct.map;
 
-import com.hypixel.hytale.server.core.HytaleServer;
+import com.golfing8.kcommon.KCommon;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
@@ -24,7 +24,7 @@ public class CooldownMap<T> {
     public CooldownMap() {
         this.backingMap = new ConcurrentHashMap<>();
         ExpiryTask expireTask = new ExpiryTask(this);
-        expireTask.cancellableTask = HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(expireTask, 0, 10, TimeUnit.SECONDS);
+        expireTask.cancellableTask = KCommon.getInstance().getTaskRegistry().scheduleAtFixedRate(expireTask, 0, 10, TimeUnit.SECONDS);
     }
 
     /**

@@ -160,11 +160,6 @@ public final class HytalePlayers {
                 if (holder == null)
                     return null;
 
-                // Decoding the holder constructs a Player whose WorldMapTracker registers global event listeners.
-                // Only Player#remove unregisters them, which never happens for an offline holder.
-                Player player = holder.getComponent(Player.getComponentType());
-                if (player != null)
-                    player.getWorldMapTracker().unregisterEvents();
                 return holder.getComponent(type);
             });
         } else if (playerRef.getHolder() != null) {

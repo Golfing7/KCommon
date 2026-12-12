@@ -9,7 +9,7 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
-val hytaleServerVersion = "0.7.5"
+val hytaleServerVersion = "0.8.1"
 
 dependencies {
     implementation(project(":Common"))

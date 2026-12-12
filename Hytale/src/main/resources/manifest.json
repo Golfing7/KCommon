@@ -4,7 +4,7 @@
   "Version": "${version}",
   "Description": "Shared module, config, language and data framework for Golfing8's plugins",
   "Authors": [{"Name": "Golfing8"}],
-  "ServerVersion": "*",
+  "ServerVersion": ">=0.8.0",
   "Dependencies": {},
   "OptionalDependencies": {
     "HelpChat:PlaceholderAPI": "*",
