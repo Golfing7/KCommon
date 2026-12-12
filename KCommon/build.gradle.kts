@@ -64,7 +64,7 @@ dependencies {
     compileOnly("com.github.decentsoftware-eu.decentholograms:decentholograms:2.9.5")
     compileOnly("me.clip:placeholderapi:2.11.6")
     compileOnly("com.github.MilkBowl:VaultAPI:1.7") //Vault
-    compileOnly("dev.lone:api-itemsadder:4.0.10")
+    compileOnly("beer.devs:itemsadder-api:4.0.17")
 }
 
 sourceSets {
