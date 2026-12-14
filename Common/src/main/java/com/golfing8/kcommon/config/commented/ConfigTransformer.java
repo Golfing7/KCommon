@@ -2,6 +2,7 @@ package com.golfing8.kcommon.config.commented;
 
 import com.golfing8.kcommon.platform.Platform;
 import com.golfing8.kcommon.util.StringUtilCore;
+import it.unimi.dsi.fastutil.chars.CharOpenHashSet;
 import it.unimi.dsi.fastutil.chars.CharSet;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -15,8 +16,8 @@ import java.util.*;
  * A utility class for recognizing config keys and allowing iteration over them.
  */
 public class ConfigTransformer implements Iterator<String>, Iterable<String> {
-    private static final CharSet INVALID_KEY_STARTS = CharSet.of(
-            '#', '-', ':', '?', '|', '>', '&', '*', '!', '%', '[', ']', '{', '}', ',', '`'
+    private static final CharSet INVALID_KEY_STARTS = new CharOpenHashSet(
+            Arrays.asList('#', '-', ':', '?', '|', '>', '&', '*', '!', '%', '[', ']', '{', '}', ',', '`')
     );
     /**
      * The index of the last key in the transformed lines list.

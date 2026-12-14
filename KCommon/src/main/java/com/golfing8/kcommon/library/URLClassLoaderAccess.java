@@ -117,18 +117,29 @@ public abstract class URLClassLoaderAccess {
      * @author Vaishnav Anil (https://github.com/slimjar/slimjar)
      */
     private static final class Unsafe extends URLClassLoaderAccess {
-        private static final sun.misc.Unsafe UNSAFE;
+        // Reflective because sun.misc isn't visible when compiling with --release 8.
+        private static final Object UNSAFE;
+        private static final Method OBJECT_FIELD_OFFSET;
+        private static final Method GET_OBJECT;
 
         static {
-            sun.misc.Unsafe unsafe;
+            Object unsafe;
+            Method objectFieldOffset, getObject;
             try {
-                Field unsafeField = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+                Class<?> unsafeClass = Class.forName("sun.misc.Unsafe");
+                Field unsafeField = unsafeClass.getDeclaredField("theUnsafe");
                 unsafeField.setAccessible(true);
-                unsafe = (sun.misc.Unsafe) unsafeField.get(null);
+                unsafe = unsafeField.get(null);
+                objectFieldOffset = unsafeClass.getMethod("objectFieldOffset", Field.class);
+                getObject = unsafeClass.getMethod("getObject", Object.class, long.class);
             } catch (Throwable t) {
                 unsafe = null;
+                objectFieldOffset = null;
+                getObject = null;
             }
             UNSAFE = unsafe;
+            OBJECT_FIELD_OFFSET = objectFieldOffset;
+            GET_OBJECT = getObject;
         }
 
         private static boolean isSupported() {
@@ -157,10 +168,10 @@ public abstract class URLClassLoaderAccess {
             this.pathURLs = pathURLs;
         }
 
-        private static Object fetchField(final Class<?> clazz, final Object object, final String name) throws NoSuchFieldException {
+        private static Object fetchField(final Class<?> clazz, final Object object, final String name) throws ReflectiveOperationException {
             Field field = clazz.getDeclaredField(name);
-            long offset = UNSAFE.objectFieldOffset(field);
-            return UNSAFE.getObject(object, offset);
+            long offset = (long) OBJECT_FIELD_OFFSET.invoke(UNSAFE, field);
+            return GET_OBJECT.invoke(UNSAFE, object, offset);
         }
 
         @Override
